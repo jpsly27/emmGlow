@@ -1,0 +1,45 @@
+.vitrine { position: relative; height: 210svh; background: var(--nuit); color: var(--neon); }
+.scene { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; padding-inline: var(--marge); --boite: min(38vw, 66svh); }
+
+/* La rue : chaussée, lampadaires flous, lumière qui coule de la vitrine. */
+.rue { position: absolute; inset: 0; background: linear-gradient(#0a070a 0 58%, #1c171b 76%, #0d0a0d); }
+.rue i { position: absolute; width: var(--d); aspect-ratio: 1; border-radius: 50%; background: #f0973a; filter: blur(3px); opacity: 0.55; left: var(--x); top: var(--y); }
+.rue i:nth-child(1) { --d: 1.5rem; --x: 46%; --y: 15%; }
+.rue i:nth-child(2) { --d: 0.7rem; --x: 52%; --y: 23%; background: #ffd27a; }
+.rue i:nth-child(3) { --d: 0.9rem; --x: 96%; --y: 20%; }
+.rue i:nth-child(4) { --d: 0.6rem; --x: 40%; --y: 29%; background: #ffd27a; }
+.rue i:nth-child(5) { --d: 0.75rem; --x: 91%; --y: 33%; background: #46c98b; opacity: 0.4; }
+.rue i:nth-child(6) { --d: 0.5rem; --x: 57%; --y: 12%; }
+
+.boite { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; width: var(--boite); aspect-ratio: 1 / 1.13; transform-origin: 50% 45%; margin-bottom: 3svh; will-change: transform; }
+.halo { position: absolute; inset: -55% -60% -62%; background: radial-gradient(ellipse 42% 34% at 50% 45%, rgb(243 246 241 / 0.24), transparent), radial-gradient(ellipse 46% 15% at 50% 79%, color-mix(in srgb, var(--robe) 45%, rgb(243 246 241 / 0.7)), transparent); }
+.cadre { position: absolute; inset: 0; background: #1a171a; border: clamp(7px, 0.9vw, 15px) solid #050405; box-shadow: 0 0 0 1px #262126; overflow: hidden; }
+.panneau { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 33.6%, #15110f 33.6% 35%, transparent 35% 65%, #15110f 65% 66.4%, transparent 66.4%) 0 100% / 100% 79% no-repeat, radial-gradient(ellipse at 50% 45%, #fff, var(--neon) 60%, #dfe5de); }
+.enseigne { position: absolute; left: 8%; right: 8%; top: 5.5%; aspect-ratio: 890 / 120; color: #1b1512; }
+.enseigne span { position: absolute; inset: 0; }
+.femme { position: absolute; left: 0; right: 0; bottom: -6%; height: 88%; }
+.femme::after { content: ""; position: absolute; left: 26%; right: 26%; bottom: -1.5%; height: 5%; background: radial-gradient(ellipse, rgb(0 0 0 / 0.75), transparent 70%); z-index: -1; }
+.femme img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); visibility: hidden; }
+.femme img[data-actif] { visibility: visible; }
+
+.texte { grid-column: 1; grid-row: 1; z-index: 2; }
+.texte h1 { color: var(--neon); max-width: 11ch; }
+.nom { margin-top: clamp(1.4rem, 3svh, 2.4rem); font-size: 1.15rem; font-weight: 550; }
+.pastilles { display: flex; flex-wrap: wrap; margin: 0.4rem 0 clamp(1.4rem, 3svh, 2.2rem) -0.5rem; max-width: 24rem; }
+.pastilles button { display: block; position: relative; width: 2.75rem; height: 2.75rem; }
+.pastilles button::before { content: ""; position: absolute; inset: 0.5rem; border-radius: 50%; background: var(--c); }
+.pastilles button::after { content: ""; position: absolute; inset: 0.5rem; border-radius: 50%; border: 1px solid rgb(243 246 241 / 0.5); transition: inset 0.3s var(--sortie), border-color 0.3s; }
+.pastilles button[aria-pressed="true"]::after { inset: 0.22rem; border: 2px solid var(--neon); }
+
+@media (max-width: 760px) {
+  .scene { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; padding-block: 4.6rem 1.2rem; --boite: min(82vw, calc(100svh - 27rem)); }
+  .boite { align-self: center; margin-block: auto 1.6rem; order: 1; }
+  .halo { background: radial-gradient(ellipse 42% 34% at 50% 45%, rgb(243 246 241 / 0.2), transparent), radial-gradient(ellipse 50% 11% at 50% 76%, color-mix(in srgb, var(--robe) 40%, rgb(243 246 241 / 0.25)), transparent); }
+  .texte { order: 2; text-align: center; }
+  .texte h1 { font-size: clamp(1.75rem, 7.6vw, 2.3rem); max-width: 15ch; margin-inline: auto; }
+  .nom { margin-top: 0.6rem; }
+  .pastilles { justify-content: center; margin: 0.1rem auto 0.8rem; max-width: 17.5rem; }
+  .texte :global(.bouton) { width: 100%; }
+  .rue i:nth-child(1) { --x: 12%; } .rue i:nth-child(4) { --x: 6%; } .rue i:nth-child(6) { --x: 84%; }
+}
+@media (prefers-reduced-motion: reduce) { .vitrine { height: 100svh; } }

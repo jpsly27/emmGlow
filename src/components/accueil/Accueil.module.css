@@ -1,0 +1,58 @@
+/* On sort de la vitrine : la lumière du néon devient crème. */
+.angel { background: linear-gradient(#fafbf9, var(--creme) 60%); padding-block: clamp(5rem, 9vw, 9rem) var(--espace); }
+.angelGrille { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 7vw, 8rem); align-items: center; }
+.angelFilm { aspect-ratio: 9 / 14; max-height: 88svh; }
+.angelTexte p { margin-block: 1.4rem 2rem; }
+.angelTexte ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 34rem; margin-bottom: 2.2rem; }
+.angelTexte li img { aspect-ratio: 3 / 4.6; object-fit: cover; }
+.angelTexte li span { display: block; margin-top: 0.45rem; font-size: var(--t-petit); }
+
+.podium { background: var(--creme); padding-block: clamp(4rem, 9svh, 6rem) clamp(3rem, 6svh, 5rem); overflow: hidden; }
+.podiumHaut { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: clamp(1.4rem, 3svh, 2.4rem); }
+.piste { display: flex; gap: clamp(1rem, 2.2vw, 2.4rem); padding-inline: var(--marge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge); scrollbar-width: none; width: max-content; min-width: 100%; }
+.piste::-webkit-scrollbar { display: none; }
+.piste li { flex: none; scroll-snap-align: start; }
+.piste > li { width: min(30vw, 41svh); }
+
+.adjire { height: 340svh; background: color-mix(in srgb, var(--motif) 20%, var(--sable)); transition: background-color 0.5s; }
+.adjireScene { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 6vw, 7rem); padding-inline: var(--marge); }
+.adjirePhotos { position: relative; height: min(88svh, 60vw); aspect-ratio: 9 / 14; justify-self: end; overflow: hidden; background: var(--sable); }
+.adjirePhotos img { object-fit: cover; visibility: hidden; }
+.adjirePhotos img[data-actif] { visibility: visible; }
+.adjireTexte h2 { max-width: 11ch; }
+.motif { margin-top: clamp(1.2rem, 3svh, 2.2rem); font-family: var(--police-titre); font-size: var(--t-3); }
+.adjireTexte p + p { margin: 0.3rem 0 clamp(1.4rem, 3svh, 2.2rem); }
+
+.cosmetique { display: grid; grid-template-columns: 1.35fr 1fr; background: #e9caa6; align-items: center; }
+.cosmetiquePhoto { overflow: hidden; align-self: stretch; min-height: 34rem; }
+.cosmetiquePhoto img { width: 100%; height: 100%; object-fit: cover; animation: arrive 0.6s ease-out; }
+.cosmetiqueTexte { padding: clamp(2.5rem, 5vw, 5rem) var(--marge); }
+.cosmetiqueTexte p { margin-top: 1.2rem; }
+.cosmetiqueTexte ul { margin-block: 1.8rem 2.2rem; border-top: 1px solid var(--trait); }
+.cosmetiqueTexte li { border-bottom: 1px solid var(--trait); }
+.cosmetiqueTexte li button { width: 100%; min-height: 3.2rem; text-align: left; font-family: var(--police-titre); font-size: var(--t-3); transition: padding 0.4s var(--sortie), background-color 0.3s; }
+.cosmetiqueTexte li button:hover { padding-left: 0.6rem; }
+.cosmetiqueTexte li button[aria-pressed="true"] { padding-left: 1rem; background: var(--bordeaux); color: var(--creme); }
+@keyframes arrive { from { opacity: 0.2; } }
+
+.commander h2 { max-width: 17ch; font-size: var(--t-1); }
+.commander h2 + p { margin-block: 1.6rem 2.2rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 2rem; }
+.etat { margin-top: 1.6rem; font-size: var(--t-petit); }
+
+@media (max-width: 760px) {
+  .angelGrille { grid-template-columns: 1fr; gap: 2rem; }
+  .angelFilm { max-height: 74svh; margin-inline: calc(-1 * var(--marge)); aspect-ratio: 3 / 4.4; }
+  .piste { width: 100%; }
+  .piste > li { width: 76vw; }
+  .adjire { height: 300svh; }
+  .adjireScene { grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 1.2rem; padding: 1rem 1rem 1.4rem; }
+  .adjirePhotos { height: 100%; width: 100%; aspect-ratio: auto; }
+  .adjirePhotos img { object-position: 50% 60%; }
+  .adjireTexte h2 { max-width: none; font-size: 1.9rem; }
+  .motif { margin-top: 0.5rem; }
+  .adjireTexte p + p { margin-bottom: 0.9rem; }
+  .adjireTexte :global(.bouton), .actions :global(.bouton), .cosmetiqueTexte :global(.bouton) { width: 100%; }
+  .cosmetique { grid-template-columns: 1fr; }
+  .cosmetiquePhoto { min-height: 0; }
+}

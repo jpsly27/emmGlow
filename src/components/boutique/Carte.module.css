@@ -1,0 +1,12 @@
+.photo { position: relative; display: block; aspect-ratio: 3 / 4.3; overflow: hidden; background: var(--sable); }
+.photo img { object-fit: cover; object-position: 50% 22%; animation: allume 0.5s ease-out; transition: scale 1.1s var(--sortie); }
+.photo:hover img { scale: 1.035; }
+.bas { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; }
+.bas h3 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); }
+.bas p { text-align: right; font-size: var(--t-petit); line-height: 1.4; }
+.pastilles { display: flex; align-items: center; margin: 0.2rem 0 0 -0.6rem; }
+.pastilles button { position: relative; display: block; width: 2.75rem; height: 2.75rem; }
+.pastilles button::before { content: ""; position: absolute; inset: 0.65rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(58 10 12 / 0.25); }
+.pastilles button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0.38rem; border-radius: 50%; border: 1.5px solid var(--bordeaux); }
+.pastilles a { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; font-weight: 600; font-size: var(--t-petit); }
+@keyframes allume { from { opacity: 0; filter: brightness(1.7); } }

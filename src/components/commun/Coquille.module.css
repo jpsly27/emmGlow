@@ -1,0 +1,2 @@
+.volet { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; visibility: hidden; background: var(--nuit); color: var(--neon); }
+.volet > span { width: clamp(13rem, 24vw, 24rem); filter: drop-shadow(0 0 1.2rem rgb(243 246 241 / 0.55)); }

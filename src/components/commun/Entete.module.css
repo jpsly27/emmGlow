@@ -1,0 +1,22 @@
+.entete { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.6rem); min-height: 4.4rem; padding: 0.5rem var(--marge); color: var(--bordeaux); transition: transform 0.45s var(--sortie), background-color 0.3s, color 0.3s; }
+.entete[data-etat="cache"] { transform: translateY(-102%); }
+.entete[data-etat="visible"] { background: var(--creme); }
+.entete[data-nuit] { color: var(--neon); }
+.entete:focus-within { transform: none; }
+.marque { width: clamp(8.6rem, 12vw, 11.5rem); padding-block: 0.7rem; margin-right: auto; }
+.nav { display: flex; gap: clamp(1rem, 2.2vw, 2.2rem); }
+.nav a, .commande, .menu { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 550; font-size: 1.02rem; }
+.nav a:hover, .commande:hover, .entete a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
+.menu { display: none; }
+.panneau { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; padding: 0.5rem var(--marge) 2rem; background: var(--nuit); color: var(--neon); }
+.panneau[open] { display: flex; flex-direction: column; animation: allume 0.45s ease-out; }
+.haut { display: flex; align-items: center; min-height: 3.4rem; }
+.panneau .marque { padding: 0; }
+.grands { display: grid; margin-block: auto; }
+.grands a { padding-block: 0.55rem; font-family: var(--police-titre); font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1.15; }
+@keyframes allume { from { opacity: 0; } }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .menu { display: inline-flex; }
+}
+@media (max-width: 420px) { .entete { gap: 0.9rem; } .marque { width: 7.4rem; } .commande, .menu { font-size: 0.97rem; } }

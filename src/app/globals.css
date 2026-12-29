@@ -1,0 +1,60 @@
+/* Emm'glow : la nuit d'Abidjan, une vitrine allumée, puis le sable et le bordeaux du logo. */
+:root {
+  --nuit: #0c090c;
+  --neon: #f3f6f1;
+  --sable: #ebd2b7;
+  --creme: #f8eadb;
+  --bordeaux: #6b1013;
+  --texte: #3a0a0c;
+  --trait: rgb(107 16 19 / 0.22);
+  --marge: clamp(1.15rem, 4vw, 4.5rem);
+  --espace: clamp(5rem, 10vw, 10rem);
+  --t-1: clamp(2.6rem, 5.6vw, 5.6rem);
+  --t-2: clamp(2.2rem, 4.6vw, 4.4rem);
+  --t-3: clamp(1.45rem, 1.9vw, 1.85rem);
+  --t-corps: clamp(1.04rem, 0.25vw + 0.97rem, 1.2rem);
+  --t-petit: 0.97rem;
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; background: var(--creme); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+body { background: var(--creme); color: var(--texte); font-family: var(--police-texte), system-ui, sans-serif; font-size: var(--t-corps); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--police-titre), Georgia, serif; font-weight: 400; text-wrap: balance; color: var(--bordeaux); }
+h1 { font-size: var(--t-1); line-height: 1.02; letter-spacing: -0.02em; }
+h2 { font-size: var(--t-2); line-height: 1.06; letter-spacing: -0.015em; }
+h3 { font-size: var(--t-3); line-height: 1.2; }
+p { text-wrap: pretty; max-width: 56ch; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid currentcolor; outline-offset: 3px; }
+::selection { background: var(--bordeaux); color: var(--creme); }
+
+.contenu { width: 100%; max-width: 100rem; margin-inline: auto; padding-inline: var(--marge); }
+.section { padding-block: var(--espace); }
+.page { padding-top: clamp(6.5rem, 11vw, 9rem); }
+
+.logo { display: block; aspect-ratio: 890 / 120; background: currentcolor; mask: url(/logo.png) center / contain no-repeat; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: 0.8rem 1.7rem; background: var(--bordeaux); color: var(--creme); border: 1px solid var(--bordeaux); font-weight: 600; font-size: 1.02rem; line-height: 1.2; text-align: center; transition: background-color 0.25s, color 0.25s, box-shadow 0.35s; }
+.bouton:hover { background: #8a171b; }
+.bouton:active { transform: translateY(1px); }
+.bouton[data-clair] { background: transparent; color: var(--bordeaux); }
+.bouton[data-clair]:hover { background: var(--bordeaux); color: var(--creme); }
+.bouton[data-neon] { background: var(--neon); color: #16100f; border-color: var(--neon); box-shadow: 0 0 1.4rem rgb(243 246 241 / 0.28); }
+.bouton[data-neon]:hover { box-shadow: 0 0 2.6rem rgb(243 246 241 / 0.6); }
+.ajout { min-height: 2.75rem; min-width: 6.4rem; padding-inline: 1rem; border: 1px solid var(--bordeaux); color: var(--bordeaux); font-weight: 600; font-size: var(--t-petit); transition: background-color 0.2s, color 0.2s; }
+.ajout:hover, .ajout[data-fait] { background: var(--bordeaux); color: var(--creme); }
+.lien { display: inline-block; padding-block: 0.55rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+.lien:hover { text-decoration-thickness: 2px; }
+
+.cache-visuel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.aller-au-contenu { position: fixed; left: 1rem; top: 1rem; z-index: 200; padding: 0.8rem 1.2rem; background: var(--bordeaux); color: #fff; transform: translateY(-200%); }
+.aller-au-contenu:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}

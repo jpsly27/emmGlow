@@ -1,0 +1,78 @@
+.chapo { margin-top: 1rem; }
+.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 2.4vw, 2.6rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+
+.fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 6vw, 7rem); padding-bottom: var(--espace); }
+.grande { position: sticky; top: 5.5rem; align-self: start; aspect-ratio: 9 / 13; max-height: calc(100svh - 7rem); width: 100%; overflow: hidden; background: var(--sable); }
+.grande img { object-fit: cover; object-position: 50% 25%; animation: allume 0.5s ease-out; }
+.choix { align-self: center; max-width: 34rem; }
+.choix h1 { font-size: clamp(3.4rem, 8vw, 7.5rem); }
+.prix { margin-block: 0.6rem 1.2rem; font-size: 1.2rem; font-weight: 600; }
+.choix fieldset { border: 0; margin-top: 1.9rem; }
+.choix legend { margin-bottom: 0.4rem; }
+.pastilles { display: flex; flex-wrap: wrap; margin-left: -0.5rem; }
+.pastilles button { position: relative; display: block; width: 3.1rem; height: 3.1rem; }
+.pastilles button::before { content: ""; position: absolute; inset: 0.5rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(58 10 12 / 0.25); }
+.pastilles button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0.2rem; border-radius: 50%; border: 2px solid var(--bordeaux); }
+.motifs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.35rem; }
+.motifs button { display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 2px solid transparent; }
+.motifs button[aria-pressed="true"] { border-color: var(--bordeaux); }
+.motifs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; scale: 1.9; transform-origin: 50% 72%; }
+.tailles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tailles button { min-width: 3.3rem; min-height: 2.9rem; padding-inline: 0.8rem; border: 1px solid var(--trait); font-weight: 600; }
+.tailles button:hover { border-color: var(--bordeaux); }
+.tailles button[aria-pressed="true"] { background: var(--bordeaux); color: var(--creme); border-color: var(--bordeaux); }
+.aide { margin-top: 0.8rem; font-size: var(--t-petit); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+.suite { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.4rem); padding-bottom: var(--espace); }
+.suite > div { position: relative; aspect-ratio: 9 / 14; overflow: hidden; background: var(--sable); }
+.suite img { object-fit: cover; }
+.suivante { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; padding: clamp(2rem, 5vw, 4rem) var(--marge); background: var(--sable); color: var(--bordeaux); transition: background-color 0.35s, color 0.35s; }
+.suivante strong { font-family: var(--police-titre); font-weight: 400; font-size: clamp(3rem, 10vw, 9rem); line-height: 1.05; }
+.suivante:hover { background: var(--bordeaux); color: var(--creme); }
+
+.gammes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 2rem 1.6rem; }
+.gammes button { min-height: 3rem; padding-inline: 1.2rem; border: 1px solid var(--trait); font-weight: 600; }
+.gammes button[aria-pressed="true"] { background: var(--bordeaux); color: var(--creme); }
+.gamme { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; }
+.gamme > img { width: 100%; animation: allume 0.5s ease-out; }
+.gamme h2 { font-size: var(--t-3); margin-block: 1.6rem 0.3rem; }
+.gamme section:first-child h2 { margin-top: 0; }
+.gamme section + section h2 { margin-top: 1.8rem; }
+.tarif li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; padding-block: 0.55rem; border-bottom: 1px solid var(--trait); }
+.tarif li > span:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.soins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem clamp(0.9rem, 1.6vw, 1.6rem); margin-top: 2rem; }
+.soins li { display: flex; flex-direction: column; align-items: flex-start; }
+.soins img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 0.9rem; }
+.soins h3 { font-size: 1.3rem; }
+.soins p { font-size: var(--t-petit); margin-block: 0.4rem 0.8rem; }
+.soins li > :last-child { margin-top: auto; }
+
+.commande { max-width: 62rem; }
+.lignes { margin-top: 2rem; border-top: 1px solid var(--trait); }
+.lignes li { display: grid; grid-template-columns: 5.5rem 1fr auto auto; align-items: center; gap: 1.2rem; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
+.lignes img { width: 5.5rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
+.lignes h2 { font-size: var(--t-3); }
+.lignes p { font-size: var(--t-petit); }
+.quantite { display: flex; align-items: center; border: 1px solid var(--trait); }
+.quantite button { width: 2.75rem; height: 2.75rem; font-size: 1.25rem; }
+.quantite span { min-width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+.total { margin-block: 1.8rem; font-size: 1.15rem; }
+@keyframes allume { from { opacity: 0; filter: brightness(1.7); } }
+
+@media (max-width: 1000px) { .soins { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .fiche, .gamme { grid-template-columns: minmax(0, 1fr); }
+  .grille { grid-template-columns: minmax(0, 1fr); }
+  .fiche { padding-top: 5rem; }
+  .grande { position: relative; top: 0; aspect-ratio: 4 / 5; }
+  .suite { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .suite > div:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .motifs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .actions > * { width: 100%; }
+  .gammes { display: grid; grid-template-columns: 1fr 1fr; }
+  .gammes button { padding-inline: 0.5rem; }
+  .gamme > img { width: calc(100% + 2 * var(--marge)); max-width: none; margin-inline: calc(-1 * var(--marge)); }
+  .lignes li { grid-template-columns: 4.5rem 1fr; } .lignes img { width: 4.5rem; grid-row: span 2; }
+  .quantite { justify-self: start; }
+  .lignes li > strong { grid-column: 2; }
+}

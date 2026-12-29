@@ -1,0 +1,8 @@
+.pied { background: var(--nuit); color: var(--neon); padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; }
+.marque { width: 100%; filter: drop-shadow(0 0 1.6rem rgb(243 246 241 / 0.3)); }
+.liens { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2.5rem, 8vw, 8rem); margin-block: clamp(2.5rem, 5vw, 4rem); }
+.liens nav { display: grid; }
+.liens a { padding-block: 0.4rem; }
+.liens a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+.liens p { padding-top: 0.4rem; }
+.mention { font-size: var(--t-petit); color: #b9b2ae; }
