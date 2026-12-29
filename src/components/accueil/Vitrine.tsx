@@ -21,18 +21,38 @@ export function Vitrine() {
   const [touche, setTouche] = useState(false);
   const enCours = useRef(false);
   const dernier = useRef(0);
+  const voulu = useRef(0);
+  const [toutes, setToutes] = useState(false);
 
   const choisir = useCallback((i: number) => {
-    const n = (i + COULEURS.length) % COULEURS.length;
-    if (n === dernier.current || enCours.current) return;
-    dernier.current = n;
-    const p = racine.current?.querySelector("[data-tube]");
-    if (!p || reduit()) return setActif(n);
+    voulu.current = (i + COULEURS.length) % COULEURS.length;
+    if (voulu.current === dernier.current || enCours.current) return;
+    const p = racine.current?.querySelectorAll("[data-tube]");
+    if (!p?.length || reduit()) { dernier.current = voulu.current; return setActif(voulu.current); }
     enCours.current = true;
-    // Le tube baisse une fois, la robe change dans le noir, la lumière revient.
-    gsap.timeline({ onComplete: () => { enCours.current = false; } })
-      .to(p, { opacity: 0.1, duration: 0.13, ease: "power2.in", onComplete: () => setActif(n) })
-      .to(p, { opacity: 1, duration: 0.42, ease: "power2.out" }, "+=0.09");
+    // Le tube baisse une fois, la robe change dans le noir, la lumière revient quand l'image est là.
+    const changer = () => {
+      const n = voulu.current;
+      dernier.current = n;
+      setActif(n);
+      // On laisse React poser l'image, puis on attend qu'elle soit chargée et décodée, 4 s au plus.
+      setTimeout(async () => {
+        const img = racine.current?.querySelector<HTMLImageElement>(`img[data-rang="${n}"]`);
+        await Promise.race([img?.decode().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
+        if (!p[0].isConnected) return;
+        // Un autre clic est arrivé pendant l'attente : on passe directement à cette couleur.
+        if (voulu.current !== n) return changer();
+        gsap.to(p, { opacity: 1, duration: 0.42, ease: "power2.out" });
+        enCours.current = false;
+      }, 90);
+    };
+    gsap.to(p, { opacity: 0.1, duration: 0.13, ease: "power2.in", overwrite: true, onComplete: changer });
+  }, []);
+
+  // Les autres couleurs se chargent une fois la page affichée, pour que chaque choix soit immédiat.
+  useEffect(() => {
+    const id = setTimeout(() => setToutes(true), 2600);
+    return () => clearTimeout(id);
   }, []);
 
   useLayoutEffect(() => {
@@ -86,8 +106,8 @@ export function Vitrine() {
           <div className={styles.femme} data-femme>
             {COULEURS.map((x, i) => {
               const ecart = Math.min(Math.abs(i - actif), COULEURS.length - Math.abs(i - actif));
-              return ecart > 1 ? null : (
-                <Image key={x.id} src={SILHOUETTES[x.id as keyof typeof SILHOUETTES]} alt={i === actif ? `Robe Éclat, ${x.nom.toLowerCase()}` : ""} data-actif={i === actif || undefined} sizes="(max-width: 760px) 60vw, 32vw" loading="eager" fetchPriority={i === 0 ? "high" : "auto"} />
+              return ecart > 1 && !toutes ? null : (
+                <Image key={x.id} src={SILHOUETTES[x.id as keyof typeof SILHOUETTES]} alt={i === actif ? `Robe Éclat, ${x.nom.toLowerCase()}` : ""} data-rang={i} data-actif={i === actif || undefined} sizes="(max-width: 760px) 60vw, 32vw" loading="eager" fetchPriority={i === 0 ? "high" : "auto"} />
               );
             })}
           </div>

@@ -28,7 +28,7 @@ await Promise.all(Object.entries(P).map(async ([id, [src, g = 0, h = 0, d = 0, b
   await sharp(src).extract({ left: Math.round(w * g), top: Math.round(t * h), width: Math.floor(w * (1 - g - d)), height: Math.floor(t * (1 - h - b)) }).webp({ quality: 84 }).toFile(`src/images/photos/${id}.webp`);
 }));
 /** Efface les restes presque transparents, ne garde que la silhouette principale, puis recadre dessus. */
-async function epurer(f, cheveux = 0) {
+async function epurer(f, { cheveux = 0, pieds = 1, sansRose = false } = {}) {
   const { data, info: { width: w, height: h } } = await sharp(f).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const vu = new Int32Array(w * h); let n = 0, best = 0, bestN = 0;
   for (let s = 0; s < w * h; s++) {
@@ -42,16 +42,20 @@ async function epurer(f, cheveux = 0) {
   for (let p = 0; p < w * h; p++) {
     if (vu[p] !== bestN) { data[p * 4 + 3] = 0; continue; }
     const x = p % w, y = (p / w) | 0;
-    // Cheveux sombres sur fond sombre : le détourage les rend à moitié transparents, on leur rend leur densité.
-    data[p * 4 + 3] = Math.min(255, Math.round((data[p * 4 + 3] - 70) * (y < h * cheveux ? 5 : 1.38))); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    // Reste de la robe rose de la voisine, sur la manche bleue.
+    const [r, v, b] = data.subarray(p * 4, p * 4 + 3);
+    if (sansRose && r > v + 35 && b > v + 15) { data[p * 4 + 3] = 0; continue; }
+    // Cheveux et chaussures sombres sur fond sombre : le détourage les rend à moitié transparents, on leur rend leur densité.
+    data[p * 4 + 3] = Math.min(255, Math.round((data[p * 4 + 3] - 70) * (y < h * cheveux ? 5 : 1.38 + 2.6 * Math.min(1, Math.max(0, (y / h - pieds) / 0.06))))); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
   }
   return sharp(data, { raw: { width: w, height: h, channels: 4 } }).extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 });
 }
+const REGLAGES = { jaune: { cheveux: 0.29, pieds: 0.79 }, bleu: { sansRose: true } };
 const vit = [];
 for (const id of ECLAT) {
   const f = `data/detoure/${id}.png`;
   if (!(await access(f).then(() => true, () => false))) { console.log("détourage absent", id); continue; }
-  await (await epurer(f, id === "jaune" ? 0.29 : 0)).resize({ height: 1300, withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 92 }).toFile(`src/images/vitrine/${id}.webp`);
+  await (await epurer(f, REGLAGES[id])).resize({ height: 1300, withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 92 }).toFile(`src/images/vitrine/${id}.webp`);
   vit.push(id);
 }
 const v = (s) => s.replace(/-(\w)/g, (_, x) => x.toUpperCase());
